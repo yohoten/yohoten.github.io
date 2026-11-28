@@ -35,17 +35,19 @@ mathjax:
 
 # ---------- 社交链接（请替换为你的真实地址） ----------
 social:
-  fab fa-github: https://github.com/yohoten || Github || "#24292e"
-  fab fa-git-alt: https://gitee.com/yohoten || Gitee || "#C71D23"
-  fab fa-zhihu: https://www.zhihu.com/people/yohoten || Zhihu || "#0084ff"
-  fas fa-globe: https://chenxiaoxue.space || Website || "#3b82f6"
-  fas fa-envelope: mailto:yoho12138@qq.com || Email || "#4a7dbe"
+  # 2026-11-28：去掉写死的品牌色（GitHub #24292e 近黑，在首页深色横幅上直接隐形），
+  # 颜色改由 ui-tweaks.css 统一控制：横幅上用白色，侧栏/页脚跟随文本色，hover 回品牌紫。
+  fab fa-github: https://github.com/yohoten || Github
+  fab fa-git-alt: https://gitee.com/yohoten || Gitee
+  fab fa-zhihu: https://www.zhihu.com/people/yohoten || Zhihu
+  fas fa-globe: https://chenxiaoxue.space || Website
+  fas fa-envelope: mailto:yoho12138@qq.com || Email
 
 # ---------- 站点图标与头像 ----------
 favicon: /images/favicon.svg
 avatar:
   img: /images/wechat_avatar_01.jpg
-  effect: true # 头像旋转效果
+  effect: false # 头像旋转效果已关闭（2026-11-28 视觉降噪：装饰收敛，避免动效与主题紫争抢注意力）
 
 # ---------- 顶部横幅图片 ----------
 disable_top_img: false
@@ -89,7 +91,7 @@ post_meta:
 toc:
   post: true
   page: false
-  number: true
+  number: false # 标题自带「一、二、三」中文序号，目录不再叠加阿拉伯编号（2026-11-28）
   expand: false
   style_simple: false
   scroll_percent: true
@@ -194,6 +196,12 @@ theme_color:
   meta_theme_color_light: "#ffffff"
   meta_theme_color_dark: "#0d0d0d"
 
+# ---------- 字号 ----------
+# Butterfly 出厂默认 global-font-size 为 14px（见 theme var.styl），对中文正文偏小。
+# 提到 16px 贴合中文阅读习惯；侧栏、导航等比缩放，无需额外调整布局。
+font:
+  global-font-size: 16px
+
 # ---------- 首页布局 ----------
 index_site_info_top: 28%
 index_top_img_height: 58vh
@@ -287,6 +295,7 @@ inject:
     - <link rel="stylesheet" href="/css/mobile-aside.css">
     - <link rel="stylesheet" href="/css/footer-rss.css">
     - <link rel="stylesheet" href="/css/triangles-loader.css">
+    - <link rel="stylesheet" href="/css/ui-tweaks.css">
   bottom:
     - <script src="/js/showcase-pagination.js" defer></script>
     - <script src="/js/showcase-reveal.js" defer></script>

@@ -19,8 +19,14 @@
   background: linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, .06) 55%, rgba(30, 167, 171, .08) 100%);
 }
 
-/* 卡片区域入场动画 */
+/* 卡片区域入场动画
+   position:relative 让下方光斑伪元素以本容器为定位基准；
+   overflow-x:clip 横向裁切它们（left:-80px / right:-70px），
+   否则在 390px 视口下会把整个文档撑宽约 112px 产生横向滚动条。
+   clip 而非 hidden——不建立滚动容器，也不会连带裁掉纵向溢出。 */
 .error404 #error-wrap {
+  position: relative;
+  overflow-x: clip;
   z-index: 0;
   animation: e404-rise .8s cubic-bezier(.22, .61, .36, 1) both;
 }

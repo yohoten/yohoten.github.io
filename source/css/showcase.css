@@ -108,8 +108,9 @@ html[data-theme="light"] {
   50% { transform: translate(20px, -16px) scale(1.08); }
 }
 
+/* 原为硬编码 #00b8d4，浅色模式下实测 2.38:1 不达标；改用已有 token（自带深浅两套值） */
 #article-container .showcase-lead strong {
-  color: #00b8d4;
+  color: var(--sh-c-viz);
 }
 
 /* ---------- 区块标题（参考站点 section-title 风格） ---------- */
@@ -552,12 +553,16 @@ html[data-theme="light"] {
     padding: 1.375rem 1.25rem 1.25rem;
   }
 
-  /* 操作按钮允许换行，每行最多 2 个，保证触控目标足够大 */
+  /* 操作按钮改用 grid：
+     原来是 flex + wrap，叠加 480px 断点的 flex-direction:column 后，column 容器在高度
+     不足时会「横向换行」——第三个按钮被甩到右侧约 328px 处，在 390px 视口下把整个文档
+     撑宽约 292px（可横向滚动）。grid 无此行为。 */
   #article-container .showcase-card .showcase-links {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   #article-container .showcase-card .showcase-links a {
-    flex: 1 1 calc(50% - .3rem);
+    flex: initial;
     min-height: 44px;
   }
 
@@ -596,7 +601,7 @@ html[data-theme="light"] {
 
   /* 操作按钮：窄屏全部纵向堆叠，每个按钮独占一行可点 */
   #article-container .showcase-card .showcase-links {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
   }
   #article-container .showcase-card .showcase-links a {
     width: 100%;
